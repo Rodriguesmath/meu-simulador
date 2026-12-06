@@ -101,7 +101,15 @@ public class ConfigLoader {
             throw new RuntimeException("Erro ao carregar configuração: " + caminhoArquivo, e);
         }
 
-        // 5. Retorna o objeto de configuração totalmente preenchido e pronto para ser usado.
+        // 5. Valida consistência dos limites de pressão antes de retornar a configuração.
+        if (config.getPressaoMinima() > config.getPressaoMaxima()) {
+            throw new IllegalArgumentException(
+                    "Configuração inválida: pressaoMinima (" + config.getPressaoMinima()
+                    + ") não pode ser maior que pressaoMaxima (" + config.getPressaoMaxima() + ")."
+            );
+        }
+
+        // 6. Retorna o objeto de configuração totalmente preenchido e pronto para ser usado.
         return config;
     }
 }
