@@ -1,5 +1,7 @@
 JAVA := java
 CP := src
+JUNIT_JAR := lib/junit-platform-console-standalone-1.11.4.jar
+JUNIT_URL := https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar
 
 .PHONY: help run cli test
 
@@ -16,4 +18,5 @@ cli:
 	$(JAVA) -cp $(CP) src/main/java/br/com/simulador/ClienteCLI.java
 
 test:
-	$(JAVA) -cp $(CP) src/test/java/br/com/simulador/SuiteTestes.java
+	@if [ ! -f "$(JUNIT_JAR)" ]; then mkdir -p lib && curl -fsSL -o "$(JUNIT_JAR)" "$(JUNIT_URL)"; fi
+	$(JAVA) -cp "$(CP):$(JUNIT_JAR)" src/test/java/br/com/simulador/SuiteTestes.java
