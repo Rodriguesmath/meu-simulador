@@ -26,6 +26,8 @@ public class Display implements Observador {
     // --- Componentes da Janela Principal ---
     private final JFrame frame;
     private final JLabel labelImagem;
+    private final SimulatorConfig config;
+    private final String instanciaId;
 
     // --- Especialistas para Delegação de Tarefas ---
     /** Referência ao objeto que sabe desenhar o hidrômetro. */
@@ -52,6 +54,8 @@ public class Display implements Observador {
      * @param config Objeto de configuração da simulação.
      */
     public Display(ControleVazao controleVazao, SimulatorConfig config, String instanciaId) {
+        this.config = config;
+        this.instanciaId = instanciaId;
         // 1. Instancia os especialistas que farão o trabalho pesado.
         this.renderer = new HidrometroRenderer();
         this.imageSaver = new ImagePersistenceService(config, instanciaId);
@@ -89,8 +93,9 @@ public class Display implements Observador {
 
         // 1. DELEGA a tarefa complexa de desenhar a imagem para o especialista em renderização.
         BufferedImage imagem = renderer.gerarImagemAnalogica(totalM3);
-        // Atualiza a imagem exibida na tela.
+        // Atualiza a imagem exibida na tela e exibe horário/perfil no título sem alterar o layout.
         labelImagem.setIcon(new ImageIcon(imagem));
+        frame.setTitle("Simulador de Hidrómetro [" + instanciaId + "] - " + config.formatarHorarioPerfil(tempoTotalSimulado));
 
         // 2. Executa a lógica de coordenação: decide se é hora de salvar a imagem.
         int m3AtualInteiro = (int) totalM3;

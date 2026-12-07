@@ -107,7 +107,7 @@ public class SuiteTestes {
             ConfigLoader loader = new ConfigLoader();
             SimulatorConfig cfg = loader.carregarDeArquivo("config/config.txt");
             assertEquals(Bitola.TRES_QUARTOS, cfg.getBitola(), "Bitola esperada 3/4");
-            assertEquals(3600, cfg.getEscalaDeTempo(), "Escala de tempo esperada 3600");
+            assertEquals(600, cfg.getEscalaDeTempo(), "Escala de tempo esperada 600");
             assertEqualsFloat(3.0f, cfg.getPressaoMinima(), 0.001f, "Pressao minima");
             assertEqualsFloat(6.0f, cfg.getPressaoMaxima(), 0.001f, "Pressao maxima");
             assertTrue(cfg.isSimularAr(), "simularAr deve ser true");
@@ -181,8 +181,8 @@ public class SuiteTestes {
             sim.avancarSimulacao();
 
             assertEquals(3, temposNotificados.size(), "Devem ocorrer 3 notificacoes");
-            assertEquals(3600, temposNotificados.get(0), "Tempo 1o passo");
-            assertEquals(10800, temposNotificados.get(2), "Tempo 3o passo");
+            assertEquals(600, temposNotificados.get(0), "Tempo 1o passo");
+            assertEquals(1800, temposNotificados.get(2), "Tempo 3o passo");
             assertTrue(volumesNotificados.get(2) > volumesNotificados.get(0), "Volume deve crescer ao longo da simulacao");
         });
 

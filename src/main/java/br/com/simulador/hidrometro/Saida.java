@@ -62,7 +62,7 @@ public record Saida(SimulatorConfig config) implements Observador {
     private void logMedicao(Medidor medidor, int tempoSimulado) {
         System.out.println("-------------------------");
         int horas = tempoSimulado / 3600;
-        System.out.printf("Tempo Simulado: %ds (%dh)%n", tempoSimulado, horas);
+        System.out.printf("Tempo Simulado: %ds (%dh) | %s%n", tempoSimulado, horas, config.formatarHorarioPerfil(tempoSimulado));
         System.out.printf("Volume: %.4f m³ (%.2f litros)%n", medidor.getM3(), medidor.getM3() * 1000);
         System.out.printf("Pressão: %.2f bar%n", medidor.getPressao());
     }

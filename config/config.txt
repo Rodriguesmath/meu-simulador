@@ -18,7 +18,7 @@
     Escala de tempo (em segundos simulados por atualização).
     Controla quantos segundos o tempo da simulação avança a cada atualização visual.
     Ex: 1 para tempo real, 3600 para simular 1 hora a cada atualização.
-    escalaDeTempo = 3600
+    escalaDeTempo = 600
 
     --- Parâmetros Físicos da Água ---
     Pressão mínima da água na rede (em bar)

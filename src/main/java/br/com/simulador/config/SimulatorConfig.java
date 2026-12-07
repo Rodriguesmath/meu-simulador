@@ -68,6 +68,40 @@ public class SimulatorConfig {
     public float getPressaoMaxima() { return pressaoMaxima; }
     public String getPerfilDeConsumoProperty(String key) { return perfilDeConsumoProps.get(key); }
 
+    /**
+     * Retorna o nome do perfil de consumo ativo para o tempo simulado informado.
+     */
+    public String getPerfilAtivo(int tempoSimuladoSegundos) {
+        int horaDoDia = Math.floorMod(tempoSimuladoSegundos / 3600, 24);
+        String[][] perfis = {
+            {"madrugada", "Madrugada"},
+            {"manha", "Manhã"},
+            {"tarde", "Tarde"},
+            {"noite", "Noite"}
+        };
+        for (String[] p : perfis) {
+            String iniStr = getPerfilDeConsumoProperty(p[0] + "_inicio");
+            String fimStr = getPerfilDeConsumoProperty(p[0] + "_fim");
+            if (iniStr != null && fimStr != null) {
+                int ini = Integer.parseInt(iniStr);
+                int fim = Integer.parseInt(fimStr);
+                if (horaDoDia >= ini && horaDoDia <= fim) {
+                    return p[1];
+                }
+            }
+        }
+        return "Sem perfil";
+    }
+
+    /**
+     * Formata a hora simulada do dia (HH:MM) e o perfil de consumo ativo.
+     */
+    public String formatarHorarioPerfil(int tempoSimuladoSegundos) {
+        int horaDoDia = Math.floorMod(tempoSimuladoSegundos / 3600, 24);
+        int minuto = Math.floorMod((tempoSimuladoSegundos % 3600) / 60, 60);
+        return String.format("%02d:%02d | Perfil: %s", horaDoDia, minuto, getPerfilAtivo(tempoSimuladoSegundos));
+    }
+
     // --- SETTERS ---
     // Usados pelo ConfigLoader para preencher um objeto vazio.
     public void setBitola(Bitola bitola) { this.bitola = bitola; }
